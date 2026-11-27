@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VitalSync Plus | Community Donor Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--red:#c52d49;--red2:#a91f3a;--ink:#18212f;--muted:#788392;--line:#e9edf2;--bg:#f5f7fa;--white:#fff;--green:#16845b;--navy:#182536}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px 'DM Sans',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.side{background:var(--navy);color:#dbe3ed;padding:25px 17px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:11px;padding:0 9px}.logo{width:39px;height:39px;border-radius:13px;background:var(--red);display:grid;place-items:center;color:white;font-size:21px}.brand b{font:800 19px Manrope;color:white;letter-spacing:-.5px}.brand small{display:block;color:#9eabba;font-size:10px;letter-spacing:1.5px;margin-top:2px}.navlabel{color:#8292a4;font-size:10px;font-weight:700;letter-spacing:1.4px;padding:0 12px;margin-bottom:-16px}.nav button{width:100%;text-align:left;background:transparent;color:#b9c5d2;padding:12px;border-radius:10px;margin:2px 0;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#2b3a4d;color:white}.nav .ico{width:20px;text-align:center;font-size:16px}.sidefoot{margin-top:auto;border-top:1px solid #354354;padding:17px 10px;color:#9eabba;font-size:11px;line-height:1.6}.main{min-width:0}.top{height:75px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}.crumb{color:var(--muted);font-size:12px}.topright{display:flex;align-items:center;gap:15px}.avatar{width:34px;height:34px;border-radius:50%;background:#fce8ec;color:var(--red);display:grid;place-items:center;font-weight:700}.pill{border-radius:30px;padding:6px 10px;background:#fce8ec;color:var(--red);font-size:11px;font-weight:700}.content{max-width:1450px;margin:auto;padding:30px 34px}.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:25px}.eyebrow{color:var(--red);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}.welcome h1{font:800 27px Manrope;margin:7px 0}.welcome p{margin:0;color:var(--muted)}.btn{padding:11px 16px;border-radius:9px;background:var(--red);color:white;font-weight:700;box-shadow:0 5px 13px #c52d4926}.btn:hover{background:var(--red2)}.btn.ghost{background:white;color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn.soft{background:#fce8ec;color:var(--red);box-shadow:none}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 4px 18px #1c2a3a05}.stat{padding:18px 20px}.stathead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.staticon{width:34px;height:34px;border-radius:10px;background:#fff0f2;color:var(--red);display:grid;place-items:center;font-size:17px}.stat strong{display:block;font:800 27px Manrope;margin:12px 0 3px}.stat small{color:var(--muted);font-size:11px}.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:17px}.panel{padding:21px;margin-bottom:17px}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.panel h2{font:700 16px Manrope;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:5px}.request{border:1px solid var(--line);border-radius:11px;padding:13px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0}.reqleft{display:flex;align-items:center;gap:12px}.blood{width:42px;height:42px;border-radius:12px;background:#fff0f2;color:var(--red);display:grid;place-items:center;font-weight:800}.request b{font-size:13px}.request small{display:block;color:var(--muted);margin-top:4px}.status{font-size:10px;color:var(--green);background:#e8f6ef;padding:5px 8px;border-radius:20px;font-weight:700}.filters{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;margin:15px 0}.field label{display:block;font-size:11px;font-weight:700;color:#657181;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #dfe5eb;border-radius:9px;background:white;outline:none;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus{border-color:#d66b7f;box-shadow:0 0 0 3px #c52d4912}.donors{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.donor{border:1px solid var(--line);border-radius:11px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:8px}.donorinfo{display:flex;align-items:center;gap:10px}.initial{width:37px;height:37px;border-radius:50%;background:#eef2f7;display:grid;place-items:center;font-weight:700;color:#526174}.donor b{font-size:12px}.donor small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.map{height:280px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #dce2e9;border-radius:10px}.hidden{display:none!important}.notice{background:#fff8e8;border:1px solid #f4e1b6;color:#785b18;padding:12px 14px;border-radius:10px;font-size:11px;line-height:1.6;margin:15px 0}.modalback{position:fixed;inset:0;background:#111b2b80;display:grid;place-items:center;padding:15px;z-index:1000}.modal{background:white;border-radius:16px;padding:23px;width:min(520px,100%);max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modalhead h2{font:800 18px Manrope;margin:0}.close{background:#f1f3f6;border-radius:8px;padding:7px 10px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid .wide{grid-column:1/-1}.check{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:#596675;line-height:1.5;margin:12px 0}.check input{margin-top:2px}.toast{position:fixed;right:22px;bottom:22px;background:#1c2a3a;color:white;padding:13px 17px;border-radius:10px;z-index:2000;box-shadow:0 8px 25px #0002}.demo{font-size:10px;color:#8c98a6}.login{max-width:420px;margin:8vh auto;padding:30px}.login h1{font:800 25px Manrope}.login p{color:var(--muted);line-height:1.6}.tabs{display:flex;gap:8px;margin-bottom:15px}.tabs button{padding:9px 13px;border-radius:8px;background:#f1f3f6;color:#647080}.tabs button.active{background:#fce8ec;color:var(--red);font-weight:700}
+@media(max-width:1000px){.shell{grid-template-columns:205px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.donors{grid-template-columns:1fr}}
+@media(max-width:680px){.shell{display:block}.side{padding:13px;gap:12px}.brand{padding:0 5px}.nav{display:flex;overflow:auto}.navlabel,.sidefoot{display:none}.nav button{white-space:nowrap;width:auto;padding:9px}.top{height:57px;padding:0 16px}.content{padding:22px 14px}.welcome{display:block}.welcome .btn{margin-top:15px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.filters,.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.panel{padding:15px}}
+
+.location-status{font-size:12px;color:var(--muted)}
+/* VitalSync professional visual refinement */
+:root{
+ --red:#a83243;--red2:#872536;--ink:#202a35;--muted:#687582;
+ --line:#e3e8ed;--bg:#f3f5f7;--white:#fff;--green:#247653;--navy:#172532;
+}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:#f3f5f7;color:#202a35;letter-spacing:0}
+.shell{grid-template-columns:238px minmax(0,1fr)}
+.side{background:#172532;padding:27px 16px;gap:30px}
+.brand{gap:12px;padding:0 8px}
+.logo{width:38px;height:38px;border-radius:9px;background:#a83243;color:#fff;
+ font:800 12px Inter,"Segoe UI",sans-serif;letter-spacing:-.5px;box-shadow:none}
+.brand b{font:750 18px Inter,"Segoe UI",sans-serif;letter-spacing:-.35px}
+.brand small{font-size:9px;letter-spacing:1.05px;color:#a8b5c1}
+.navlabel{font-size:9px;letter-spacing:1.25px;color:#91a0ad}
+.nav button{border-radius:7px;padding:11px 12px;color:#c0cbd4;font-size:13px;transition:background .15s,color .15s}
+.nav button.active{background:#2a3b49;color:#fff;box-shadow:inset 2px 0 #c65a68}
+.nav button:hover{background:#263744;color:#fff}
+.nav .ico{font-size:14px;opacity:.85}
+.sidefoot{font-size:10px;line-height:1.7;color:#9aa9b5;border-color:#344451}
+.top{height:68px;padding:0 32px;background:#fff}
+.crumb{font-size:12px;color:#77838e}
+.crumb b{color:#293642;font-weight:650}
+.topright{gap:13px}
+.pill{border-radius:5px;padding:6px 9px;background:#f7ecee;color:#963443;
+ font-size:9px;letter-spacing:.8px}
+.avatar{border-radius:8px;background:#edf1f4;color:#344656}
+.content{max-width:1380px;padding:30px 32px}
+.welcome{margin-bottom:23px}
+.eyebrow{font-size:10px;letter-spacing:1.25px;color:#a83243}
+.welcome h1{font:750 26px Inter,"Segoe UI",sans-serif;letter-spacing:-.8px;color:#202a35}
+.welcome p{font-size:13px;color:#6c7883;line-height:1.55}
+.btn{border-radius:7px;background:#a83243;box-shadow:none;padding:10px 15px;font-size:12px;font-weight:650}
+.btn:hover{background:#872536}
+.btn.ghost{background:#fff;border:1px solid #dce2e7;color:#34414d}
+.btn.soft{background:#f7ecee;color:#963443}
+.stat,.panel,.donor,.request,.card{border:1px solid #e2e7eb!important;border-radius:9px!important;
+ box-shadow:0 2px 8px rgba(26,42,56,.025)!important}
+.stat{padding:18px 19px;background:#fff}
+.stathead{font-size:11px;color:#6b7782}
+.staticon{border-radius:7px;background:#f4eef0;color:#a83243}
+.stat strong{font:750 26px Inter,"Segoe UI",sans-serif;letter-spacing:-.8px;color:#202a35}
+.stat small{font-size:10px;color:#7a8791}
+.panel{padding:19px;background:#fff}
+.panel h2,.panel h3{font-family:Inter,"Segoe UI",sans-serif;letter-spacing:-.25px}
+input,select,textarea{border:1px solid #dce2e7!important;border-radius:7px!important;background:#fff!important;
+ color:#273440!important;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#a83243!important;box-shadow:0 0 0 3px rgba(168,50,67,.08)!important}
+table{border-color:#e6eaee}
+th{font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:#74818c}
+td{font-size:12px;color:#35424d}
+#map{border:1px solid #e2e7eb;border-radius:9px}
+.toast{border-radius:7px;box-shadow:0 8px 24px rgba(20,35,48,.15)}
+.login{border:1px solid #e2e7eb;border-radius:12px;box-shadow:0 12px 40px rgba(20,35,48,.06)}
+.login h1{font-family:Inter,"Segoe UI",sans-serif;letter-spacing:-.7px}
+.tabs button{border-radius:6px}
+.tabs button.active{background:#f7ecee;color:#963443}
+@media(max-width:1000px){.shell{grid-template-columns:205px minmax(0,1fr)}}
+@media(max-width:680px){
+ .side{padding:12px;gap:10px}
+ .top{height:57px;padding:0 14px}
+ .content{padding:20px 14px}
+ .welcome h1{font-size:23px}
+}
+
+.mini{padding:6px 10px!important;font-size:11px!important;border-radius:6px!important;box-shadow:none}.btn.mini.ghost{background:#fff}.request small+small{margin-top:2px}textarea{width:100%;padding:10px;font:inherit}.tablewrap table{min-width:760px}/* ===== VitalSync v3 – clinical-editorial skin ===== */
+:root{--red:#b3243b;--red2:#8f1a2e;--deep:#6f1424;--ink:#1d2430;--muted:#6b7480;--line:#e7e2dc;--bg:#f6f4f1;--tint:#fbeaed;--green:#1f7a57;--amber:#c47a12;--serif:'Fraunces',Georgia,serif;--sans:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif}
+body{font-family:var(--sans)!important;background:var(--bg)!important;color:var(--ink)!important;font-size:14px;-webkit-font-smoothing:antialiased}
+h1,h2,.welcome h1,.panel h2,.modalhead h2,.login h1{font-family:var(--serif)!important;font-weight:600!important;letter-spacing:-.01em!important;color:var(--ink)}
+.shell{grid-template-columns:252px minmax(0,1fr)!important}
+.side{background:#fff!important;color:var(--ink)!important;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;padding:26px 16px!important}
+.brand b{color:var(--ink)!important;font:600 20px var(--serif)!important;letter-spacing:-.01em!important}.brand small{color:var(--muted)!important;font-size:11px!important;letter-spacing:.2px!important}
+.logo{background:linear-gradient(145deg,#c52d49,#8f1a2e)!important;width:40px!important;height:40px!important;border-radius:12px!important;box-shadow:0 4px 12px #b3243b40!important}
+.navlabel{display:none}
+.nav button{color:#4a5563!important;font-weight:600;padding:11px 13px!important;border-radius:10px!important;gap:12px!important}
+.nav button:hover{background:#f6f2ee!important;color:var(--ink)!important}
+.nav button.active{background:var(--tint)!important;color:var(--red2)!important;box-shadow:none!important}
+.nav .ico{display:grid;place-items:center;opacity:1!important}
+.sidefoot{border-top:1px solid var(--line)!important;color:var(--muted)!important;font-size:11px!important}
+.top{position:sticky;top:0;z-index:50;background:#fffffff2!important;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)!important}
+.crumb{font-size:13px!important}.crumb b{color:var(--ink)!important}
+.pill{background:#f1ede8!important;color:#4a5563!important;border-radius:20px!important;padding:5px 11px!important;font-size:11px!important;letter-spacing:0!important;font-weight:600}
+.avatar{background:var(--tint)!important;color:var(--red2)!important;border-radius:50%!important}
+.content{max-width:1320px!important}
+.eyebrow{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:600;color:var(--red)!important}
+.welcome h1{font-size:30px!important;margin:6px 0 8px!important}.welcome p{font-size:14px!important;max-width:60ch}
+.btn{background:var(--red)!important;border-radius:10px!important;padding:11px 18px!important;font-weight:600!important;font-size:13px!important;box-shadow:0 1px 2px #8f1a2e40,0 6px 14px -6px #b3243b80!important;transition:transform .12s,background .15s}
+.btn:hover{background:var(--red2)!important;transform:translateY(-1px)}
+.btn.ghost{background:#fff!important;color:var(--ink)!important;border:1px solid #d9d3cc!important;box-shadow:none!important}.btn.ghost:hover{background:#faf8f6!important}
+.btn.soft{background:var(--tint)!important;color:var(--red2)!important;box-shadow:none!important}
+.mini{padding:6px 11px!important;font-size:12px!important;border-radius:8px!important}
+.stat,.panel,.donor,.request{background:#fff;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:0 1px 2px #1d24300a,0 8px 24px -16px #1d243030!important}
+.panel{padding:24px!important}.stat{padding:20px 22px!important}
+.stathead{font-size:13px!important;font-weight:600;color:#4a5563!important;align-items:center}
+.staticon{background:var(--tint)!important;color:var(--red)!important;border-radius:10px!important;width:36px!important;height:36px!important}
+.stat strong{font:600 34px var(--serif)!important;letter-spacing:-.02em!important;margin:14px 0 4px!important}.stat small{font-size:12px!important}
+.request{margin:10px 0!important;padding:15px 16px!important;border-left:4px solid #b9c0c8!important;box-shadow:none!important}
+.request.u-Urgent{border-left-color:var(--red)!important;background:linear-gradient(90deg,#fdf3f5,#fff 40%)}.request.u-High{border-left-color:var(--amber)!important}
+.request b{font-size:14px}.request small{font-size:12px!important}
+.blood{background:var(--tint)!important;color:var(--red2)!important;font:700 15px var(--serif)!important;border-radius:12px!important;min-width:46px;height:46px;padding:0 8px;border:1px solid #f3cfd6}
+.status{background:#e5f4ec!important;color:var(--green)!important;font-size:12px!important;font-weight:600;padding:4px 10px!important}
+.donor{padding:14px 16px!important;box-shadow:none!important;transition:border-color .15s,box-shadow .15s}.donor:hover{border-color:#dcb3bb!important;box-shadow:0 8px 24px -14px #b3243b50!important}
+.initial{background:#efe9e2!important;color:#5a4b3f!important;font-weight:700}
+.field label{font-size:12px!important;font-weight:600;color:#4a5563!important}
+input,select,textarea{border:1px solid #d9d3cc!important;border-radius:10px!important;padding:11px 13px!important;background:#fff!important}
+input:focus,select:focus,textarea:focus{border-color:var(--red)!important;box-shadow:0 0 0 4px #b3243b18!important}
+.tabs{border-bottom:1px solid var(--line);gap:4px!important;margin-bottom:20px!important}
+.tabs button{background:transparent!important;border-radius:0!important;padding:11px 16px!important;color:var(--muted)!important;font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.active{color:var(--red2)!important;border-bottom-color:var(--red)}
+.tablewrap{border:1px solid var(--line);border-radius:12px}
+table{min-width:0}th{background:#faf8f6;font-size:12px!important;text-transform:none!important;letter-spacing:0!important;font-weight:600;color:#4a5563!important;position:sticky;top:0}
+th,td{padding:13px 14px!important}tbody tr:hover td,table tr:hover td{background:#fcfaf8}td{border-bottom:1px solid #f0ece7!important}
+.notice{background:#fbf6ea!important;border:1px solid #efe1bd!important;border-radius:12px!important;color:#6d5413!important;font-size:12px!important}
+.empty{border-radius:12px!important;border-color:#ddd6ce!important;background:#fcfbf9}
+.modalback{background:#1d243099!important;backdrop-filter:blur(4px)}.modal{border-radius:20px!important;padding:28px!important;box-shadow:0 30px 80px -20px #0006}
+.modalhead h2{font-size:22px!important}.close{border-radius:50%!important;width:32px;height:32px;padding:0!important}
+.toast{background:var(--ink)!important;border-radius:12px!important;font-weight:600}
+#map,.map{border-radius:14px!important;border:1px solid var(--line)!important}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;align-items:center;background:radial-gradient(circle at 100% 0,#f9dfe4 0,transparent 50%),#fff;border:1px solid var(--line);border-radius:22px;padding:36px;margin-bottom:22px}
+.hero h1{font:600 40px/1.1 var(--serif);letter-spacing:-.02em;margin:0 0 14px}.hero p{color:#4a5563;font-size:15px;line-height:1.6;max-width:48ch;margin:0 0 22px}
+.herobtn{display:flex;gap:10px;flex-wrap:wrap}
+.herocard{background:linear-gradient(160deg,#8f1a2e,#5c1020);color:#fff;border-radius:18px;padding:24px;display:grid;gap:6px;box-shadow:0 20px 40px -20px #5c1020}
+.herocard .chip{justify-self:start;background:#ffffff22;border-radius:20px;padding:4px 11px;font-size:12px;font-weight:600}
+.herocard .big{font:700 64px/1 var(--serif);margin:8px 0 2px}.herocard small{color:#f3cfd6;font-size:13px}
+.herocard .btn{background:#fff!important;color:var(--red2)!important;margin-top:12px;box-shadow:none!important}
+.authwrap{display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh;background:#fff}
+.authhero{background:radial-gradient(circle at 20% 110%,#b3243b 0,transparent 55%),linear-gradient(160deg,#6f1424,#3d0b16);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between}
+.authhero .brand b{color:#fff!important}.authhero .brand small{color:#f3cfd6!important}
+.authhero h2{font:600 44px/1.1 var(--serif)!important;color:#fff!important;max-width:14ch;margin:0 0 26px}
+.authhero li{list-style:none;display:flex;gap:12px;align-items:center;margin:14px 0;color:#f6dfe3;font-size:15px}.authhero ul{padding:0;margin:0}
+.authhero li svg{flex:none;background:#ffffff1f;border-radius:50%;padding:5px;width:28px;height:28px}
+.authwrap .login{margin:auto!important;border:0!important;box-shadow:none!important;width:100%;max-width:410px;padding:30px!important;background:transparent!important}
+.authwrap .login .brand{display:none}.login h1{font-size:32px!important}
+@media(max-width:1000px){.shell{grid-template-columns:210px minmax(0,1fr)!important}.hero{grid-template-columns:1fr}}
+@media(max-width:900px){.authwrap{grid-template-columns:1fr}.authhero{display:none}.authwrap .login .brand{display:flex}}
+@media(max-width:680px){.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}.hero{padding:22px}.hero h1{font-size:30px}.welcome h1{font-size:24px!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modalroot"></div>
+<div id="toastroot"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+/* ===== SETUP: paste your Firebase web-app keys here to leave demo mode ===== */
+const FIREBASE_CONFIG={apiKey:"",authDomain:"",projectId:"",storageBucket:"",messagingSenderId:"",appId:""};
+const ADMIN_EMAILS=[]; /* e.g. ["you@example.com"] – these emails become admins when they register */
+const CFG=window.VITALSYNC_FIREBASE_CONFIG||(FIREBASE_CONFIG.apiKey?FIREBASE_CONFIG:null);let demo=!CFG||!CFG.apiKey;
+let fb=null,auth=null,db=null,user=null,S={donors:[],requests:[],inquiries:[],notifications:[],users:[],log:[],settings:{minDays:90,banner:""}};
+let page="overview",atab="dash",map=null,watchId=null,liveM=null,liveC=null,pre={blood:""};
+const BG=["A+","A-","B+","B-","O+","O-","AB+","AB-"];
+const CITY={Roorkee:[29.8543,77.888],Haridwar:[29.9457,78.1642],Dehradun:[30.3165,78.0322],Rishikesh:[30.0869,78.2676]};
+const COMPAT={"A+":["A+","A-","O+","O-"],"A-":["A-","O-"],"B+":["B+","B-","O+","O-"],"B-":["B-","O-"],"O+":["O+","O-"],"O-":["O-"],"AB+":BG,"AB-":["A-","B-","AB-","O-"]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const store={get(k,f){try{return JSON.parse(localStorage.getItem("ll_"+k))??f}catch{return f}},set(k,v){try{localStorage.setItem("ll_"+k,JSON.stringify(v))}catch{}}};
+const isAdmin=()=>user?.role==="admin";
+const ago=t=>{const m=Math.max(1,Math.round((Date.now()-t)/6e4));return m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago"};
+function toast(s){$("toastroot").innerHTML=`<div class="toast">${esc(s)}</div>`;setTimeout(()=>$("toastroot").innerHTML="",2800)}
+const seed=()=>({donors:[
+{id:"d1",name:"Aarav Sharma",blood:"O+",city:"Roorkee",area:"Civil Lines",phone:"+91 90000 00001",lastDonation:"",visible:true},
+{id:"d2",name:"Meera Joshi",blood:"B+",city:"Roorkee",area:"IIT Road",phone:"+91 90000 00002",lastDonation:"",visible:true},
+{id:"d3",name:"Kabir Singh",blood:"A+",city:"Haridwar",area:"Jwalapur",phone:"+91 90000 00003",lastDonation:new Date(Date.now()-30*864e5).toISOString().slice(0,10),visible:true},
+{id:"d4",name:"Anaya Verma",blood:"AB+",city:"Roorkee",area:"Ganeshpur",phone:"+91 90000 00004",lastDonation:"",visible:true},
+{id:"d5",name:"Demo Donor",blood:"O-",city:"Roorkee",area:"Civil Lines",phone:"",lastDonation:"",visible:false}],
+requests:[
+{id:"r1",blood:"B+",hospital:"City Care Hospital",city:"Roorkee",area:"Civil Lines",units:2,urgency:"Urgent",status:"Active",createdAt:Date.now()-3.6e6},
+{id:"r2",blood:"O+",hospital:"North Valley Medical Centre",city:"Roorkee",area:"IIT Road",units:1,urgency:"High",status:"Active",createdAt:Date.now()-7.2e6},
+{id:"r3",blood:"A+",hospital:"District Hospital",city:"Haridwar",area:"Jwalapur",units:3,urgency:"Normal",status:"Active",createdAt:Date.now()-9e6}],
+inquiries:[],notifications:[],users:[],log:[],settings:{minDays:90,banner:""}});
+const persist=()=>demo&&store.set("state",S);
+async function hashPw(p){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("vs:"+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch{return btoa(unescape(encodeURIComponent("vs:"+p)))}}
+async function ensureAdmin(){S.notifications=S.notifications||[];S.users=S.users||[];S.settings=S.settings||{minDays:90,banner:""};if(!S.users.some(u=>u.email==="admin@vitalsync.demo"))S.users.push({id:"admin",name:"Administrator",email:"admin@vitalsync.demo",role:"admin",pw:await hashPw("admin123"),createdAt:Date.now()});persist()}
+async function load(){if(demo){S=store.get("state",null)||seed();await ensureAdmin();return}
+ if(!user){return}for(const c of["donors","requests","inquiries","notifications","users","log"]){try{const s=await fb.getDocs(fb.collection(db,c));S[c]=s.docs.map(d=>({id:d.id,...d.data()}))}catch{S[c]=S[c]||[]}}
+ const st=await fb.getDoc(fb.doc(db,"settings","main"));if(st.exists())S.settings={...S.settings,...st.data()}}
+async function save(c,o){if(!demo)await fb.setDoc(fb.doc(db,c,o.id),o);const i=S[c].findIndex(x=>x.id===o.id);i<0?S[c].unshift(o):S[c][i]=o;persist()}
+async function remove(c,id){if(!demo)await fb.deleteDoc(fb.doc(db,c,id));S[c]=S[c].filter(x=>x.id!==id);persist()}
+async function saveSettings(){if(!demo)await fb.setDoc(fb.doc(db,"settings","main"),S.settings);persist()}
+async function logit(m){const e={id:uid(),msg:m,by:user?.email||"guest",at:Date.now()};S.log.unshift(e);S.log=S.log.slice(0,100);try{if(!demo)await fb.setDoc(fb.doc(db,"log",e.id),e)}catch{}persist()}
+async function initFB(){try{const base="https://www.gstatic.com/firebasejs/10.14.1/";const m=await Promise.all(["app","auth","firestore"].map(x=>import(base+"firebase-"+x+".js")));fb=Object.assign({},...m);const app=fb.initializeApp(CFG);auth=fb.getAuth(app);db=fb.getFirestore(app);
+ fb.onAuthStateChanged(auth,async u=>{if(u){const s=await fb.getDoc(fb.doc(db,"users",u.uid));const dd=s.exists()?s.data():{};user={uid:u.uid,email:u.email,name:dd.name||"",role:ADMIN_EMAILS.map(x=>x.toLowerCase()).includes((u.email||"").toLowerCase())?"admin":(dd.role||"member")}}else user=null;await load();render()})}
+ catch(e){demo=true;toast("Firebase unavailable – running in demo mode");await load();render()}}
+const COOLDOWN_DAYS=90;
+const eligible=d=>!d.lastDonation||isNaN(new Date(d.lastDonation))||(Date.now()-new Date(d.lastDonation))/864e5>=COOLDOWN_DAYS;
+const daysLeft=d=>eligible(d)?0:Math.ceil(COOLDOWN_DAYS-(Date.now()-new Date(d.lastDonation))/864e5);
+const pos=o=>o.lat&&o.lng?[o.lat,o.lng]:(CITY[o.city]||CITY.Roorkee);
+const active=()=>S.requests.filter(r=>r.status==="Active");
+const matches=r=>S.donors.filter(d=>d.visible&&COMPAT[r.blood].includes(d.blood)&&eligible(d)).length;
+const bOpt=(sel="")=>BG.map(x=>`<option ${x===sel?"selected":""}>${x}</option>`).join("");
+const I={grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',heart:'<path d="M12 20s-7.5-4.6-9.5-9.4A5.2 5.2 0 0 1 12 6.4a5.2 5.2 0 0 1 9.5 4.2C19.500 15.400 12 20 12 20z"/>',flag:'<path d="M5 21V4M5 4h12l-2.500 4L17 12H5"/>',pin:'<path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',shield:'<path d="M12 3l8 3v6c0 4.500-3.200 7.900-8 9-4.800-1.100-8-4.500-8-9V6z"/><path d="M9 12l2 2 4-4"/>',drop:'<path d="M12 3s6 6.400 6 11a6 6 0 0 1-12 0c0-4.600 6-11 6-11z"/>',check:'<path d="M5 12l4.500 4.500L19 7"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'};
+const ic=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[n]||I.drop}</svg>`;
+const GL={"♡":"heart","⚑":"flag","✚":"drop","✓":"check","✉":"mail"};
+const PAGES={overview:"Overview",donors:"Find donors",requests:"Emergency board",map:"Live map",admin:"Administration"};
+const NI={overview:"grid",donors:"heart",requests:"flag",map:"pin",admin:"shield"};
+const mineN=n=>isAdmin()||!n.userId||n.userId===user?.uid;
+const notificationCount=()=>((S.notifications||[]).filter(n=>mineN(n)&&!n.read).length);
+const nav=(id)=>`<button data-page="${id}" class="${page===id?"active":""}"><span class="ico">${ic(NI[id])}</span>${PAGES[id]}</button>`;
+function shell(c){return `<div class="shell"><aside class="side"><div class="brand"><div class="logo">${ic("drop",21)}</div><div><b>VitalSync</b><small>Community donor network</small></div></div><div class="navlabel">WORKSPACE</div><nav class="nav">${nav("overview","▦")}${nav("donors","♡")}${nav("requests","⚑")}${nav("map","⌖")}${isAdmin()?nav("admin","▤"):""}</nav><div class="sidefoot">Community health platform<br>Demo environment · Not for real emergencies</div></aside><main class="main"><header class="top"><div class="crumb">Workspace / <b>${PAGES[page]}</b></div><div class="topright"><span class="pill">${demo?"Demo mode":"Connected"}</span><span class="pill" style="background:#edf1f4;color:#344656">${isAdmin()?"Admin":"Member"}</span><span style="font-weight:600;font-size:13px">${esc(user.name||user.email)}</span><div class="avatar">${esc((user.name||user.email||"G")[0].toUpperCase())}</div><button class="btn ghost" data-act="notifications" aria-label="Notifications">♧ Alerts${notificationCount()?`<span class="pill" style="margin-left:6px;background:#b3243b!important;color:#fff!important">${notificationCount()}</span>`:""}</button><button class="btn ghost" data-act="logout">Sign out</button></div></header><div class="content">${S.settings.banner?`<div class="notice" style="margin-top:0"><b>Notice:</b> ${esc(S.settings.banner)}</div>`:""}${c}</div></main></div>`}
+const head=(k,t,d,a="")=>`<div class="welcome"><div><div class="eyebrow">${k}</div><h1>${t}</h1><p>${d}</p></div>${a}</div>`;
+const stat=(l,v,i,n)=>`<div class="stat"><div class="stathead">${l}<span class="staticon">${ic(GL[i]||"drop")}</span></div><strong>${v}</strong><small>${n}</small></div>`;
+function reqCards(list,full){if(!list.length)return `<div class="empty">No requests to show.</div>`;return list.map(r=>`<div class="request u-${esc(r.urgency)}"><div class="reqleft"><div class="blood">${esc(r.blood)}</div><div><b>${esc(r.hospital)}</b><small>${esc(r.area)}, ${esc(r.city)} · ${r.units} unit(s) · ${esc(r.urgency)} · ${ago(r.createdAt)}</small>${full&&r.status==="Active"?`<small>${matches(r)} compatible, eligible donor(s) listed</small>`:""}</div></div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="status" ${r.status!=="Active"?'style="color:#788392;background:#eef1f4"':""}>${esc(r.status)}</span>${full&&r.status==="Active"?`<button class="btn soft mini" data-act="find" data-id="${r.id}">Find donors</button><button class="btn mini" data-act="pledge" data-id="${r.id}">I can donate</button>`:""}</div></div>`).join("")}
+const hero=()=>{const u=[...active()].sort((a,b)=>({Urgent:0,High:1,Normal:2}[a.urgency]-{Urgent:0,High:1,Normal:2}[b.urgency])||b.createdAt-a.createdAt)[0];return `<section class="hero"><div><h1>Find help.<br>Give hope.</h1><p>A trusted place to discover voluntary blood donors and coordinate emergency requests in your community.</p><div class="herobtn"><button class="btn" data-act="new-request">Create request</button><button class="btn ghost" data-act="register-donor">Become a donor</button></div></div>${u?`<div class="herocard"><span class="chip">${u.urgency==="Normal"?"Latest request":u.urgency+" · needs help now"}</span><div class="big">${esc(u.blood)}</div><b style="font-size:16px">${esc(u.hospital)}</b><small>${esc(u.area)}, ${esc(u.city)} · ${u.units} unit(s) · ${ago(u.createdAt)}</small><button class="btn" data-act="pledge" data-id="${u.id}">I can donate</button></div>`:`<div class="herocard"><span class="chip">All clear</span><div class="big" style="font-size:34px">No open requests</div><small>New emergency requests will appear here.</small></div>`}</section>`};
+const overview=()=>`${hero()}<div class="stats">${stat("Visible donors",S.donors.filter(d=>d.visible).length,"♡","Consented profiles")}${stat("Active requests",active().length,"⚑","Currently open")}${stat("Units needed",active().reduce((a,r)=>a+r.units,0),"✚","Across active requests")}${stat("Fulfilled / closed",S.requests.filter(r=>r.status!=="Active").length,"✓","All time")}</div><div class="grid2"><section class="panel"><div class="panelhead"><div><h2>Recent emergency requests</h2><div class="sub">Requests needing attention</div></div><button class="btn ghost" data-page="requests">View all</button></div>${reqCards(active().slice(0,4))}</section><section class="panel"><div class="panelhead"><div><h2>Quick actions</h2></div></div><button class="btn" style="width:100%;margin:5px 0" data-act="register-donor">＋ Register as donor</button><button class="btn ghost" style="width:100%;margin:5px 0" data-act="new-request">Post emergency request</button><button class="btn ghost" style="width:100%;margin:5px 0" data-page="donors">Search nearby donors</button><div class="notice">Demo only: profiles and requests are fictional. Do not use for real emergencies.</div></section></div>`;
+const donorPage=()=>`${head("Donor directory","Find a blood donor","Search consenting donors by blood group and location.",`<button class="btn" data-act="register-donor">＋ Become a donor</button>`)}<section class="panel"><div class="filters"><div class="field"><label>Blood group</label><select id="bloodFilter"><option value="">All groups</option>${bOpt(pre.blood)}</select></div><div class="field"><label>City / area</label><input id="cityFilter" placeholder="e.g. Roorkee"></div><div class="field"><label>Availability</label><select id="eligFilter"><option value="eligible">Eligible donors only · 90-day check</option><option value="all">Show all (incl. resting donors)</option></select></div><button class="btn" id="searchBtn">Search</button></div><div class="sub" id="resultCount"></div><div class="donors" id="donorList" style="margin-top:12px"></div></section><div class="notice">Eligibility check hides donors who reported a donation within the last 90 days. This is a demo screening rule; healthcare professionals must confirm suitability.</div>`;
+function drawDonors(){const b=$("bloodFilter").value,c=$("cityFilter").value.toLowerCase(),all=$("eligFilter").value==="all";const l=S.donors.filter(d=>d.visible&&(all||eligible(d))&&(!b||d.blood===b)&&`${d.city} ${d.area}`.toLowerCase().includes(c)).sort((a,b)=>eligible(b)-eligible(a));const hid=S.donors.filter(d=>d.visible&&!eligible(d)&&(!b||d.blood===b)).length;$("resultCount").textContent=`${l.length} matching profile(s)`+(!all&&hid?` · ${hid} hidden by the 90-day rule`:"");$("donorList").innerHTML=l.length?l.map(d=>{const ok=eligible(d);return `<div class="donor" style="${ok?"":"opacity:.65"}"><div class="donorinfo"><div class="initial">${esc(d.name[0])}</div><div><b>${esc(d.name)}</b><small>${esc(d.area)}, ${esc(d.city)} · ${ok?"Eligible · 90-day check passed":"Resting · eligible again in "+daysLeft(d)+" day(s)"}</small></div></div><div style="display:flex;gap:8px;align-items:center"><span class="blood">${esc(d.blood)}</span>${ok?`<button class="btn soft mini" data-act="contact" data-id="${d.id}">Request</button>`:""}</div></div>`}).join(""):`<div class="empty" style="grid-column:1/-1">No matching profiles.</div>`}
+const requestsPage=()=>{const l=S.requests.filter(r=>r.status==="Active");return `${head("Emergency coordination","Emergency request board","Browse open requests, find matching donors and pledge to help.",`<button class="btn" data-act="new-request">＋ New request</button>`)}<section class="panel"><div class="panelhead"><div><h2>Open requests</h2></div><span class="pill">${l.length} active</span></div>${reqCards(l,true)}</section>`};
+const mapPage=()=>`${head("Geographic overview","Donor & request map","Approximate areas of donors and requests; optionally show your device location.")}<section class="panel"><div class="panelhead"><div><h2>Map overview</h2><div class="sub">Pins are approximate city-level positions</div></div><button class="btn" data-act="live">Use my current location</button></div><div id="locationStatus" class="sub" role="status" style="margin:0 0 12px">Your location is off. Press the button to show where you are.</div><div class="field" style="max-width:420px;margin:0 0 12px"><label>Focus on a request</label><select id="reqFocus"><option value="">Select an active request…</option>${active().map(r=>`<option value="${r.id}">${esc(r.blood)} · ${esc(r.hospital)} (${esc(r.city)})</option>`).join("")}</select></div><div id="focusInfo"></div><div id="liveInfo"></div><div style="display:flex;gap:16px;flex-wrap:wrap;margin:0 0 10px;font-size:12px"><span>🟢 Eligible nearby donors</span><span>🔴 Active requests</span></div><div id="map" class="map" style="height:420px;background:#e8edf1"></div><div id="nearby"></div><div class="notice">Your location is used only in this browser session and is never saved or sent to donors. Address lookup uses BigDataCloud (fallback: OpenStreetMap Nominatim); approximate fallback tries ipwho.is, ipapi.co and GeoJS. Requires HTTPS or localhost.</div></section>`;
+function drawMap(){const el=$("map");if(!el)return;if(!window.L){el.innerHTML='<div class="empty" style="margin:20px">The map library could not load. Check your internet connection and reload the page.</div>';return}
+ if(map){map.remove();map=null}liveM=liveC=null;map=L.map("map",{zoomControl:true}).setView([29.9,77.99],10);
+ const T=[["https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",{subdomains:"abcd",attribution:"© OpenStreetMap © CARTO"}],["https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap"}]];
+ let ti=0,errs=0,layer=null;const useTiles=()=>{if(layer)map.removeLayer(layer);layer=L.tileLayer(T[ti][0],{maxZoom:18,...T[ti][1]}).addTo(map);layer.on("tileerror",()=>{if(++errs>6&&ti<T.length-1){ti++;errs=0;useTiles()}else if(errs===7)lm("Map tiles are not loading. Check your internet connection.")})};useTiles();
+ const j=(p,i)=>[p[0]+Math.sin(i*2.4)*.006,p[1]+Math.cos(i*2.4)*.006];
+ const dot=(c)=>L.divIcon({className:"",html:`<div style="width:14px;height:14px;border-radius:50%;background:${c};border:2px solid #fff;box-shadow:0 1px 5px #0004"></div>`,iconSize:[14,14],iconAnchor:[7,7]});
+ const pts=[];S.donors.filter(d=>d.visible&&eligible(d)).forEach((d,i)=>{const p=j(pos(d),i);pts.push(p);L.marker(p,{icon:dot("#2e7d5b")}).addTo(map).bindPopup(`<b>${esc(d.blood)} donor</b><br>${esc(d.area)}, ${esc(d.city)}`)});
+ active().forEach((r,i)=>{const p=j(pos(r),i+3);pts.push(p);L.marker(p,{icon:dot("#a83243")}).addTo(map).bindPopup(`<b>Need ${esc(r.blood)} · ${r.units} unit(s)</b><br>${esc(r.hospital)}<br><small>${matches(r)} eligible compatible donor(s)</small>`).on("click",()=>focusReq(r.id))});
+ if(pts.length)map.fitBounds(pts,{padding:[40,40],maxZoom:12});
+ map.on("click",e=>{if(manual)setMe([e.latlng.lat,e.latlng.lng],40,"Location set manually on the map.",true,{src:"Manual"})});map.on("dragstart",()=>{if(follow&&watchId!==null){follow=false;lastFix&&liveInfo({pt:lastFix.pt,ac:lastFix.ac,t:lastFix.t,src:"GPS"})}});
+ [100,400,1000].forEach(t=>setTimeout(()=>map&&map.invalidateSize(),t))}
+let focusG=null;
+function focusReq(id){const el=$("focusInfo");if(!el)return;if(focusG&&map){map.removeLayer(focusG);focusG=null}const r=S.requests.find(x=>x.id===id);if(!r||!map){el.innerHTML="";return}const c=pos(r);focusG=L.layerGroup([L.circle(c,{radius:10000,color:"#a83243",weight:1.5,fillOpacity:.06})]).addTo(map);map.fitBounds(L.circle(c,{radius:11000}).getBounds());if($("reqFocus"))$("reqFocus").value=id;
+ const l=S.donors.filter(d=>d.visible&&eligible(d)&&COMPAT[r.blood].includes(d.blood)).map(d=>({d,k:km(c,pos(d))})).sort((a,b)=>a.k-b.k);
+ el.innerHTML=`<div class="notice" style="margin-top:0"><b>${esc(r.blood)} needed at ${esc(r.hospital)}</b> · ${l.length} eligible compatible donor(s); ${l.filter(x=>x.k<=10).length} within 10 km (circle).</div>`+l.slice(0,5).map(({d,k})=>`<div class="donor" style="margin:8px 0"><div class="donorinfo"><div class="initial">${esc(d.name[0])}</div><div><b>${esc(d.name)}</b><small>${esc(d.area)}, ${esc(d.city)} · ${k<1?"<1":k.toFixed(1)} km from hospital</small></div></div><span class="blood">${esc(d.blood)}</span></div>`).join("")}
+let me=null,lastGeo=null;
+const km=(a,b)=>{const r=Math.PI/180,dx=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r),dy=(b[0]-a[0])*r;return 6371*Math.hypot(dx,dy)};
+const gc={};
+async function getJ(u,ms=6000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}}
+/* Reverse geocoding: BigDataCloud (keyless, CORS) -> OpenStreetMap Nominatim fallback. Cached by ~100 m grid. */
+async function reverseGeo(pt){const key=pt[0].toFixed(3)+","+pt[1].toFixed(3);if(gc[key])return gc[key];if(lastGeo&&km(lastGeo,pt)<.1)return null;lastGeo=pt;let n=null;
+ try{const j=await getJ(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${pt[0]}&longitude=${pt[1]}&localityLanguage=en`);n=[j.locality||j.city,j.principalSubdivision,j.countryName].filter(Boolean).join(", ")||null}catch{}
+ if(!n)try{const j=await getJ(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=16&lat=${pt[0]}&lon=${pt[1]}`);n=j.display_name||null}catch{}
+ if(n)gc[key]=n;return n}
+/* IP-based approximate location: tries several providers in order. */
+async function ipLocate(){const P=[
+ ["https://ipwho.is/",j=>j.success&&{pt:[j.latitude,j.longitude],place:[j.city,j.region].filter(Boolean).join(", ")}],
+ ["https://ipapi.co/json/",j=>j.latitude&&{pt:[j.latitude,j.longitude],place:[j.city,j.region].filter(Boolean).join(", ")}],
+ ["https://get.geojs.io/v1/ip/geo.json",j=>j.latitude&&{pt:[+j.latitude,+j.longitude],place:[j.city,j.region].filter(Boolean).join(", ")}]];
+ for(const[u,f]of P){try{const r=f(await getJ(u));if(r&&isFinite(r.pt[0]))return r}catch{}}return null}
+function nearby(){const el=$("nearby");if(!el||!me)return;const l=S.donors.filter(d=>d.visible&&eligible(d)).map(d=>({d,k:km(me,pos(d))})).sort((a,b)=>a.k-b.k).slice(0,5);el.innerHTML=`<h2 style="margin:18px 0 4px">Nearest eligible donors</h2><div class="sub" style="margin-bottom:10px">Distances are approximate (to each donor's city/area).</div>`+(l.length?l.map(({d,k})=>`<div class="donor" style="margin:8px 0"><div class="donorinfo"><div class="initial">${esc(d.name[0])}</div><div><b>${esc(d.name)}</b><small>${esc(d.area)}, ${esc(d.city)} · ${k<1?"<1":k.toFixed(1)} km away</small></div></div><div style="display:flex;gap:8px;align-items:center"><span class="blood">${esc(d.blood)}</span><button class="btn soft mini" data-act="contact" data-id="${d.id}">Request</button></div></div>`).join(""):'<div class="empty">No eligible donors listed.</div>')}
+let manual=false;
+const lm=m=>{const e=$("locationStatus");if(e)e.textContent=m};
+let follow=true,firstFix=true,lastFix=null,lastNear=null,lastTs=0;
+function liveInfo(x){const el=$("liveInfo");if(!el)return;if(!x){el.innerHTML="";return}
+ const c=(v,l)=>`<div style="background:#f5f7fa;border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:105px"><div style="font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.8px;text-transform:uppercase">${l}</div><div style="font-weight:700;margin-top:3px">${v}</div></div>`;
+ const q=x.ac<=30?"Excellent":x.ac<=100?"Good":x.ac<=1000?"Fair":"Approximate";
+ el.innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px">${c(x.pt[0].toFixed(5)+", "+x.pt[1].toFixed(5),"Coordinates")}${c("±"+Math.round(x.ac)+" m · "+q,"Accuracy")}${x.speed!=null&&x.speed>=0?c((x.speed*3.6).toFixed(1)+" km/h","Speed"):""}${x.heading!=null&&!isNaN(x.heading)?c(Math.round(x.heading)+"°","Heading"):""}${c(new Date(x.t).toLocaleTimeString(),"Updated")}${c(x.src,"Source")}</div><div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn ghost mini" data-act="follow">${follow?"Following: on":"Following: off"}</button><button class="btn ghost mini" data-act="copyloc">Copy coordinates</button></div>`}
+function setMe(pt,ac,msg,geo=true,x={}){if(!map)return;
+ /* ignore a much worse reading right after a good one (jumpy Wi-Fi/cell fixes) */
+ if(lastFix&&x.src==="GPS"&&ac>lastFix.ac*3&&ac>150&&Date.now()-lastFix.t<20000&&km(lastFix.pt,pt)*1000>ac*.5)return;
+ me=pt;lastFix={pt,ac,t:Date.now()};
+ if(!liveM){liveM=L.circleMarker(pt,{radius:9,color:"#176b50",fillColor:"#2e9b70",fillOpacity:.95}).addTo(map).bindPopup("<b>You are here</b>");liveC=L.circle(pt,{radius:ac,color:"#2e9b70",weight:1,fillOpacity:.1}).addTo(map)}else{liveM.setLatLng(pt);liveC.setLatLng(pt).setRadius(ac)}
+ if(firstFix||follow)map.setView(pt,firstFix?(ac>2000?12:14):map.getZoom(),{animate:true});firstFix=false;
+ lm(msg);liveInfo({pt,ac,speed:x.speed,heading:x.heading,t:Date.now(),src:x.src||"Manual"});
+ /* refresh nearest donors only when you move >50 m or every 15 s */
+ if(!lastNear||km(lastNear,pt)>.05||Date.now()-lastTs>15000){lastNear=pt;lastTs=Date.now();nearby()}
+ if(geo)reverseGeo(pt).then(n=>{if(n&&me===pt)lm(msg+" · "+n)})}
+function stopLive(msg){if(watchId!==null&&navigator.geolocation){navigator.geolocation.clearWatch(watchId);watchId=null}manual=false;firstFix=true;lastFix=null;if(msg)lm("Live location stopped. Nothing was saved.");const b=document.querySelector('[data-act="live"]');if(b)b.textContent="Use my current location"}
+async function fallback(why){stopLive();manual=true;lm(why+" Trying an approximate location from your IP address…");const r=await ipLocate();if(r&&manual)setMe(r.pt,5000,`Approximate location${r.place?" ("+r.place+")":""} from IP address – city-level only. Click the map to set a precise spot.`,false,{src:"IP address"});else if(manual)lm(why+" Click anywhere on the map to mark your position.")}
+function startLive(){if(!map)return lm("Map is still loading. Try again in a moment.");if(watchId!==null||manual)return stopLive(true);
+ if(location.protocol==="file:")return fallback("Browsers block device location for files opened directly from disk (file://). Host the page on HTTPS or run it on localhost to use GPS.");
+ if(!navigator.geolocation)return fallback("This browser does not support device location.");if(!window.isSecureContext)return fallback("Location needs a secure page (HTTPS or localhost).");
+ if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:"geolocation"}).then(p=>{if(p.state==="denied")fallback("Location permission is blocked for this site. Allow it in your browser's site settings.")}).catch(()=>{});
+ document.querySelector('[data-act="live"]').textContent="Stop live location";lm("Waiting for location permission… allow it in the browser prompt.");
+ const ok=p=>{const c=p.coords;setMe([c.latitude,c.longitude],Math.max(10,c.accuracy||50),`Live · accuracy ~${Math.round(c.accuracy||0)} m. Not saved or shared.`,true,{speed:c.speed,heading:c.heading,src:"GPS"})};
+ /* quick coarse fix first, then high-accuracy continuous watch */
+ navigator.geolocation.getCurrentPosition(ok,()=>{},{enableHighAccuracy:false,timeout:15000,maximumAge:60000});
+ watchId=navigator.geolocation.watchPosition(ok,e=>{if(e.code===1)return fallback("Permission denied. Allow location in your browser's site settings.");if(e.code===2)return fallback("Your device could not determine a location.");lm("Still looking for a signal… (timed out, retrying)")},{enableHighAccuracy:true,maximumAge:5000,timeout:30000})}
+/* ---------- ADMIN ---------- */
+const mini=(a,id,t,x="")=>`<button class="btn ${x||"ghost"} mini" data-act="${a}" data-id="${id}">${t}</button>`;
+function adminPage(){const tabs=[["dash","Dashboard"],["users","Users"],["donors","Donors"],["requests","Requests"],["inq","Inquiries"],["settings","Settings"],["log","Activity"]];const nNew=S.inquiries.filter(i=>i.status==="New").length;
+ let b="";
+ if(atab==="dash"){const max=Math.max(1,...BG.map(g=>S.donors.filter(d=>d.visible&&d.blood===g).length),...BG.map(g=>active().filter(r=>r.blood===g).reduce((a,r)=>a+r.units,0)));
+ b=`<div class="stats">${stat("Registered donors",S.donors.length,"♡",S.donors.filter(d=>d.visible).length+" listed · "+S.donors.filter(d=>!d.visible).length+" hidden")}${stat("Registered users",S.users.length,"✓",S.users.filter(u=>u.role==="admin").length+" admin(s)")}${stat("Active requests",active().length,"⚑",active().filter(r=>r.urgency==="Urgent").length+" urgent")}${stat("New inquiries",nNew,"✉","Awaiting action")}</div><div class="stats" style="margin-top:14px">${stat("Eligible donors",S.donors.filter(d=>d.visible&&eligible(d)).length,"✓","By "+S.settings.minDays+"-day rule")}${stat("Donors joined (7 days)",S.donors.filter(d=>d.createdAt>Date.now()-6048e5).length,"♡","New registrations")}${stat("Units needed",active().reduce((x,r)=>x+r.units,0),"✚","Across active requests")}</div><section class="panel"><h2>Supply vs demand by blood group</h2><div class="sub" style="margin-bottom:14px"><span style="color:#2e9b70">■</span> visible donors &nbsp; <span style="color:#a83243">■</span> units needed</div>${BG.map(g=>{const s=S.donors.filter(d=>d.visible&&d.blood===g).length,n=active().filter(r=>r.blood===g).reduce((a,r)=>a+r.units,0);return `<div style="display:grid;grid-template-columns:42px 1fr 60px;gap:10px;align-items:center;margin:7px 0"><b>${g}</b><div><div style="height:8px;border-radius:4px;background:#2e9b70;width:${s/max*100}%;min-width:${s?4:0}px"></div><div style="height:8px;border-radius:4px;background:#a83243;margin-top:3px;width:${n/max*100}%;min-width:${n?4:0}px"></div></div><small class="sub">${s} / ${n}</small></div>`}).join("")}</section>`}
+ if(atab==="users")b=`<section class="panel"><div class="panelhead"><h2>Registered users (${S.users.length})</h2><button class="btn ghost mini" data-act="exp-users">Export CSV</button></div><div class="tablewrap"><table><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th></th></tr>${S.users.map(u=>`<tr><td>${esc(u.name||"—")}</td><td>${esc(u.email)}</td><td>${u.role==="admin"?"<b>Admin</b>":"Member"}</td><td>${u.createdAt?new Date(u.createdAt).toLocaleDateString():"—"}</td><td style="white-space:nowrap">${u.email===user.email?"<small class=sub>You</small>":mini("role-user",u.id,u.role==="admin"?"Remove admin":"Make admin")+" "+mini("del-user",u.id,"Delete","soft")}</td></tr>`).join("")||`<tr><td colspan="5"><div class="empty">No accounts yet.</div></td></tr>`}</table></div></section>`;
+ if(atab==="donors")b=`<section class="panel"><div class="panelhead"><h2>Donors (${S.donors.length})</h2><div style="display:flex;gap:8px"><button class="btn ghost mini" data-act="exp-donors">Export CSV</button><button class="btn mini" data-act="add-donor">＋ Add donor</button></div></div><div class="tablewrap"><table><tr><th>Name</th><th>Group</th><th>Location</th><th>Phone</th><th>Last donation</th><th>Registered</th><th>Status</th><th></th></tr>${S.donors.map(d=>`<tr><td>${esc(d.name)}</td><td><b>${esc(d.blood)}</b></td><td>${esc(d.area)}, ${esc(d.city)}</td><td>${esc(d.phone||"—")}</td><td>${esc(d.lastDonation||"—")}</td><td>${d.createdAt?new Date(d.createdAt).toLocaleDateString():"—"}</td><td>${d.visible?"Visible":"Hidden"}${eligible(d)?"":" · resting"}</td><td style="white-space:nowrap">${mini("edit-donor",d.id,"Edit")} ${mini("tog-donor",d.id,d.visible?"Hide":"Show")} ${mini("del-donor",d.id,"Delete","soft")}</td></tr>`).join("")||`<tr><td colspan="8"><div class="empty">No donors.</div></td></tr>`}</table></div></section>`;
+ if(atab==="requests")b=`<section class="panel"><div class="panelhead"><h2>Requests (${S.requests.length})</h2><div style="display:flex;gap:8px"><button class="btn ghost mini" data-act="exp-reqs">Export CSV</button><button class="btn mini" data-act="new-request">＋ Add request</button></div></div><div class="tablewrap"><table><tr><th>Hospital</th><th>Group</th><th>Units</th><th>Location</th><th>Priority</th><th>Status</th><th>Created</th><th></th></tr>${S.requests.map(r=>`<tr><td>${esc(r.hospital)}</td><td><b>${esc(r.blood)}</b></td><td>${r.units}</td><td>${esc(r.area)}, ${esc(r.city)}</td><td>${esc(r.urgency)}</td><td>${esc(r.status)}</td><td>${ago(r.createdAt)}</td><td style="white-space:nowrap">${mini("edit-req",r.id,"Edit")} ${r.status==="Active"?mini("fulfil",r.id,"Fulfilled")+" "+mini("close",r.id,"Close"):mini("reopen",r.id,"Reopen")} ${mini("del-req",r.id,"Delete","soft")}</td></tr>`).join("")||`<tr><td colspan="8"><div class="empty">No requests.</div></td></tr>`}</table></div></section>`;
+ if(atab==="inq")b=`<section class="panel"><h2>Contact requests &amp; pledges</h2><div class="tablewrap"><table><tr><th>Type</th><th>Regarding</th><th>From</th><th>Phone</th><th>Message</th><th>When</th><th>Status</th><th></th></tr>${S.inquiries.map(i=>`<tr><td>${esc(i.type)}</td><td>${esc(i.target)}</td><td>${esc(i.name)}</td><td>${esc(i.phone)}</td><td>${esc(i.msg||"—")}</td><td>${ago(i.createdAt)}</td><td>${esc(i.status)}</td><td style="white-space:nowrap">${i.status==="New"?mini("inq-done",i.id,"Mark handled"):""} ${mini("inq-del",i.id,"Delete","soft")}</td></tr>`).join("")||`<tr><td colspan="8"><div class="empty">No inquiries yet.</div></td></tr>`}</table></div></section>`;
+ if(atab==="settings")b=`<section class="panel"><h2>Platform settings</h2><form id="setForm" style="max-width:520px;margin-top:14px"><div class="field"><label>Eligibility cooldown (fixed rule)</label><input type="text" value="90 days" readonly aria-label="90 days"></div><div class="field" style="margin-top:12px"><label>Site-wide notice (leave blank to hide)</label><textarea name="banner" rows="3" maxlength="300">${esc(S.settings.banner)}</textarea></div><button class="btn" style="margin-top:14px">Save settings</button></form>${demo?`<hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><button class="btn soft" data-act="reset">Reset demo data</button>`:""}</section>`;
+ if(atab==="log")b=`<section class="panel"><h2>Recent activity</h2>${S.log.map(l=>`<div class="request"><div><b>${esc(l.msg)}</b><small>${esc(l.by)} · ${ago(l.at)}</small></div></div>`).join("")||`<div class="empty">No activity recorded yet.</div>`}</section>`;
+ return `${head("Administration","Admin console","View and update donors, requests, inquiries and platform settings.")}<div class="tabs">${tabs.map(([k,v])=>`<button data-act="atab" data-id="${k}" class="${atab===k?"active":""}">${v}${k==="inq"&&nNew?` (${nNew})`:""}</button>`).join("")}</div>${b}`}
+/* ---------- FORMS ---------- */
+function openModal(t,b){$("modalroot").innerHTML=`<div class="modalback" id="mb"><div class="modal"><div class="modalhead"><h2>${t}</h2><button class="close" id="mc">✕</button></div>${b}</div></div>`;$("mc").onclick=closeModal;$("mb").onclick=e=>{if(e.target.id==="mb")closeModal()}}
+const closeModal=()=>$("modalroot").innerHTML="";
+function form(title,fields,v,onSave,btn="Save"){const f=x=>x.t==="check"?`<label class="check wide"><input type="checkbox" name="${x.n}" required> ${x.l}</label>`:`<div class="field ${x.w?"wide":""}"><label>${x.l}</label>${x.o?`<select name="${x.n}">${x.o.map(o=>`<option ${v[x.n]==o?"selected":""}>${o}</option>`).join("")}</select>`:`<input name="${x.n}" type="${x.t||"text"}" value="${esc(v[x.n]??"")}" ${x.r?"required":""} ${x.a||""}>`}</div>`;
+ openModal(title,`<form id="mf"><div class="formgrid">${fields.map(f).join("")}</div><button class="btn" style="width:100%;margin-top:14px">${btn}</button></form>`);
+ $("mf").onsubmit=async e=>{e.preventDefault();try{await onSave(Object.fromEntries(new FormData(e.target)));closeModal();render()}catch(er){toast(er.message)}}}
+const today=()=>new Date().toISOString().slice(0,10);
+const donorFields=adm=>[{n:"name",l:"Full name",r:1,a:'maxlength="70"'},{n:"blood",l:"Blood group",o:BG},{n:"city",l:"City",r:1},{n:"area",l:"Area",r:1},...(adm?[{n:"phone",l:"Phone (admin only)"},{n:"visible",l:"Listed publicly",o:["Yes","No"]}]:[]),{n:"lastDonation",l:"Last donation (optional)",t:"date",w:1,a:`max="${today()}"`}];
+const mkDonor=(o,old={})=>({...old,name:o.name.trim(),blood:o.blood,city:o.city.trim(),area:o.area.trim(),phone:(o.phone??old.phone??"").trim(),lastDonation:o.lastDonation||"",visible:o.visible?o.visible==="Yes":true});
+function donorForm(id){const old=S.donors.find(d=>d.id===id),adm=isAdmin();form(old?"Edit donor":adm?"Add donor":"Become a donor",[...donorFields(adm),...(adm||old?[]:[{t:"check",n:"ok",l:"I consent to my name, blood group and approximate area appearing in donor search results."}])],old?{...old,visible:old.visible?"Yes":"No"}:{city:"Roorkee"},async o=>{const d=mkDonor(o,old||{id:uid(),createdAt:Date.now(),userId:user?.uid||""});await save("donors",d);if("Notification" in window&&Notification.permission==="default")try{Notification.requestPermission()}catch{}await logit((old?"Updated":"Added")+" donor "+d.name);toast("Donor saved")})}
+function requestForm(id){const old=S.requests.find(r=>r.id===id),adm=isAdmin();form(old?"Edit request":"Create emergency request",[{n:"blood",l:"Blood group",o:BG},{n:"units",l:"Units needed",t:"number",r:1,a:'min="1" max="20"'},{n:"hospital",l:"Hospital / blood bank",w:1,r:1,a:'maxlength="100"'},{n:"city",l:"City",r:1},{n:"area",l:"Area",r:1},{n:"urgency",l:"Priority",o:["Normal","High","Urgent"],w:!adm},...(adm?[{n:"status",l:"Status",o:["Active","Fulfilled","Closed"]}]:[]),...(adm||old?[]:[{t:"check",n:"ok",l:"I confirm this is a test request and that real transfusion decisions need medical professionals."}])],old||{city:"Roorkee"},async o=>{const r={...(old||{id:uid(),createdAt:Date.now(),status:"Active"}),blood:o.blood,units:Math.max(1,+o.units),hospital:o.hospital.trim(),city:o.city.trim(),area:o.area.trim(),urgency:o.urgency,status:o.status||old?.status||"Active"};await save("requests",r);if(!old&&r.status==="Active")await notifyMatchingDonors(r);await logit((old?"Updated":"Created")+" request "+r.blood+" @ "+r.hospital);if(!old&&!adm)page="requests";toast("Request saved")})}
+function inquiryForm(type,target,title,extra={}){form(title,[{n:"name",l:"Your name",r:1,w:1},{n:"phone",l:"Your phone",r:1,w:1},{n:"msg",l:"Message (optional)",w:1}],{name:user?.email?.split("@")[0]||""},async o=>{await save("inquiries",{id:uid(),type,target,name:o.name.trim(),phone:o.phone.trim(),msg:o.msg.trim(),status:"New",createdAt:Date.now(),...extra});await logit(type+" submitted for "+target);toast("Sent to the coordinators")},"Send")}
+async function notifyMatchingDonors(r){const recipients=S.donors.filter(d=>d.visible&&eligible(d)&&COMPAT[r.blood].includes(d.blood));for(const d of recipients){const n={id:uid(),userId:d.userId||"",donorId:d.id,requestId:r.id,title:`${r.urgency} · ${r.blood} blood needed near ${r.city}`,message:`${r.hospital} needs ${r.units} unit(s) · ${r.area}, ${r.city}. Alert sent to ${d.name} (${d.blood}).`,createdAt:Date.now(),read:false};await save("notifications",n);if("Notification" in window&&Notification.permission==="granted"&&(!d.userId||d.userId===user?.uid))try{new Notification(n.title,{body:n.message})}catch{}}
+ await logit(`Notified ${recipients.length} matching donor(s) for ${r.blood} @ ${r.hospital}`);toast(recipients.length?`Alerted ${recipients.length} eligible matching donor(s)`:"No eligible matching donors found")}
+function showNotifications(){const list=(S.notifications||[]).filter(mineN).sort((a,b)=>b.createdAt-a.createdAt);openModal("Donor alerts",list.length?list.map(n=>`<div class="request" style="${n.read?"":"border-left-color:var(--red)!important"}"><div><b>${esc(n.title)}</b><small>${esc(n.message)} · ${ago(n.createdAt)}</small></div></div>`).join(""):`<div class="empty">No donor alerts yet. Matching requests will appear here.</div>`);const unread=list.filter(n=>!n.read);if(unread.length)Promise.all(unread.map(n=>save("notifications",{...n,read:true}))).then(render)}
+function csv(name,rows){const t=rows.map(r=>r.map(c=>`"${String(c??"").replace(/"/g,'""')}"`).join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download=name;a.click()}
+/* ---------- RENDER / EVENTS ---------- */
+function loginView(){return `<div class="authwrap"><aside class="authhero"><div class="brand" style="padding:0"><div class="logo">${ic("drop",21)}</div><div><b>VitalSync</b><small>Community donor network</small></div></div><div><h2>Every donation starts with a connection.</h2><ul><li>${ic("check")}Consent-based donor profiles</li><li>${ic("check")}A live board for emergency requests</li><li>${ic("check")}Nearest-donor search with live location</li></ul></div><small style="color:#e9bcc4">Demo environment · not for real emergencies</small></aside><div class="panel login"><div class="brand" style="padding:0"><div class="logo">${ic("drop",21)}</div><div><b style="color:#172532">VitalSync</b><small>Community donor network</small></div></div><h1>Welcome back</h1><p>Sign in to access the donor network.</p><div class="tabs"><button id="tabLogin" class="active" type="button">Sign in</button><button id="tabRegister" type="button">Create account</button></div><form id="authForm"><div class="field" id="nameWrap" style="display:none;margin-bottom:12px"><label>Full name</label><input id="authName" autocomplete="name" maxlength="70" placeholder="e.g. Aarav Sharma"></div><div class="field"><label>Email</label><input id="authEmail" type="email" required></div><div class="field" style="margin-top:12px"><label>Password</label><input id="authPass" type="password" minlength="6" required></div><button class="btn" style="width:100%;margin-top:17px" id="authSubmit">Sign in</button></form>${demo?`<button class="btn ghost" style="width:100%;margin-top:10px" data-act="guest">Continue as guest</button><p class="demo">Demo admin: <b>admin@vitalsync.demo</b> / <b>admin123</b>. Create an account to sign in as a member. Paste Firebase keys at the top of the script to switch to live mode.</p>`:""}</div></div>`}
+function render(){if(!user){$("app").innerHTML=loginView();bindLogin();return}if(page==="admin"&&!isAdmin())page="overview";
+ $("app").innerHTML=shell({overview,donors:donorPage,requests:requestsPage,map:mapPage,admin:adminPage}[page]());
+ if(page==="donors")drawDonors();if(page==="map")setTimeout(drawMap,80);
+ $("setForm")?.addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.target);S.settings.banner=f.get("banner").trim();await saveSettings();await logit("Updated settings");render();toast("Settings saved")})}
+function bindLogin(){let mode="login";const set=m=>{mode=m;$("tabLogin").classList.toggle("active",m==="login");$("tabRegister").classList.toggle("active",m!=="login");$("authSubmit").textContent=m==="login"?"Sign in":"Create account";$("nameWrap").style.display=m==="login"?"none":"block";$("authName").required=m!=="login"};$("tabLogin").onclick=()=>set("login");$("tabRegister").onclick=()=>set("register");
+ $("authForm").onsubmit=async e=>{e.preventDefault();const name=$("authName").value.trim(),email=$("authEmail").value.trim().toLowerCase(),pw=$("authPass").value;try{
+ if(mode==="register"&&name.length<2)throw new Error("Please enter your full name.");
+ if(demo){if(mode==="login"){const u=S.users.find(x=>x.email===email);if(!u||u.pw!==await hashPw(pw))throw new Error("Invalid email or password.");user={uid:u.id,email:u.email,name:u.name,role:u.role}}
+  else{if(S.users.some(x=>x.email===email))throw new Error("An account with this email already exists.");const u={id:uid(),name,email,role:ADMIN_EMAILS.map(x=>x.toLowerCase()).includes(email)?"admin":"member",pw:await hashPw(pw),createdAt:Date.now()};S.users.push(u);persist();user={uid:u.id,email,name,role:u.role};toast("Account created. Welcome, "+name)}
+  store.set("session",user);render()}
+ else if(mode==="login")await fb.signInWithEmailAndPassword(auth,email,pw);
+ else{const c=await fb.createUserWithEmailAndPassword(auth,email,pw);const role=ADMIN_EMAILS.map(x=>x.toLowerCase()).includes(email)?"admin":"member";await fb.setDoc(fb.doc(db,"users",c.user.uid),{name,email,role,createdAt:Date.now()});user={uid:c.user.uid,email,name,role};await load();render()}
+ }catch(er){toast(er.message.replace("Firebase: ",""))}}}
+function go(p){if(page==="map"&&p!=="map")stopLive();page=p;render()}
+const A={
+ notifications:()=>showNotifications(),
+ "new-request":()=>requestForm(),"register-donor":()=>donorForm(),"add-donor":()=>donorForm(),"edit-donor":id=>donorForm(id),"edit-req":id=>requestForm(id),
+ contact:id=>{const d=S.donors.find(x=>x.id===id);inquiryForm("Donor contact",`${d.name} (${d.blood})`,"Request contact with "+esc(d.name),{donorId:id})},
+ pledge:id=>{const r=S.requests.find(x=>x.id===id);inquiryForm("Pledge",`${r.blood} @ ${r.hospital}`,"Pledge to help",{requestId:id})},
+ find:id=>{pre.blood=S.requests.find(x=>x.id===id).blood;go("donors")},
+ live:startLive,atab:id=>{atab=id;render()},guest:()=>{user={email:"guest",name:"Guest",role:"member"};store.set("session",user);render()},
+ logout:async()=>{stopLive();if(demo)store.set("session",null);else await fb.signOut(auth);user=null;page="overview";render()},
+ "tog-donor":async id=>{const d=S.donors.find(x=>x.id===id);await save("donors",{...d,visible:!d.visible});await logit((d.visible?"Hid":"Showed")+" donor "+d.name)},
+ "del-donor":async id=>{const d=S.donors.find(x=>x.id===id);if(!confirm("Delete donor "+d.name+"?"))return;await remove("donors",id);await logit("Deleted donor "+d.name)},
+ "del-req":async id=>{const r=S.requests.find(x=>x.id===id);if(!confirm("Delete this request?"))return;await remove("requests",id);await logit("Deleted request @ "+r.hospital)},
+ fulfil:id=>setReq(id,"Fulfilled"),close:id=>setReq(id,"Closed"),reopen:id=>setReq(id,"Active"),
+ "inq-done":async id=>{await save("inquiries",{...S.inquiries.find(x=>x.id===id),status:"Handled"});await logit("Handled an inquiry")},
+ "inq-del":async id=>{await remove("inquiries",id)},
+ "role-user":async id=>{const u=S.users.find(x=>x.id===id);const r=u.role==="admin"?"member":"admin";await save("users",{...u,role:r});await logit(`Set ${u.email} to ${r}`)},
+ "del-user":async id=>{const u=S.users.find(x=>x.id===id);if(!confirm("Delete account "+u.email+"?"))return;await remove("users",id);await logit("Deleted account "+u.email)},
+ "exp-users":()=>csv("users.csv",[["Name","Email","Role","Joined"],...S.users.map(u=>[u.name,u.email,u.role,u.createdAt?new Date(u.createdAt).toISOString():""])]),
+ "exp-donors":()=>csv("donors.csv",[["Name","Blood","City","Area","Phone","Last donation","Visible"],...S.donors.map(d=>[d.name,d.blood,d.city,d.area,d.phone,d.lastDonation,d.visible])]),
+ "exp-reqs":()=>csv("requests.csv",[["Hospital","Blood","Units","City","Area","Priority","Status"],...S.requests.map(r=>[r.hospital,r.blood,r.units,r.city,r.area,r.urgency,r.status])]),
+ reset:async()=>{if(confirm("Reset all demo data? Member accounts will be removed.")){S=seed();await ensureAdmin();toast("Demo data reset")}}};
+async function setReq(id,st){const r=S.requests.find(x=>x.id===id);await save("requests",{...r,status:st});await logit(`Marked request @ ${r.hospital} as ${st}`)}
+A.follow=()=>{follow=!follow;if(follow&&me&&map)map.setView(me,map.getZoom());if(lastFix)liveInfo({pt:lastFix.pt,ac:lastFix.ac,t:lastFix.t,src:manual?"IP address":"GPS"});else liveInfo(null)};
+A.copyloc=async()=>{if(!me)return;const t=me[0].toFixed(6)+", "+me[1].toFixed(6);try{await navigator.clipboard.writeText(t);toast("Coordinates copied")}catch{toast(t)}};
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-act],[data-page]");if(!t)return;if(t.dataset.page)return go(t.dataset.page);
+ const f=A[t.dataset.act];if(!f)return;if(["new-request","register-donor","add-donor","edit-donor","edit-req","contact","pledge","live","notifications","exp-donors","exp-reqs","exp-users"].includes(t.dataset.act)&&!(t.dataset.act==="live"))return f(t.dataset.id);
+ try{await f(t.dataset.id);if(t.dataset.act!=="live"&&t.dataset.act!=="find"&&t.dataset.act!=="follow"&&t.dataset.act!=="copyloc")render()}catch(er){toast(er.message)}});
+document.addEventListener("input",e=>{if(["cityFilter"].includes(e.target.id))drawDonors()});
+document.addEventListener("change",e=>{if(e.target.id==="reqFocus")focusReq(e.target.value);if(["bloodFilter","eligFilter"].includes(e.target.id)){pre.blood=$("bloodFilter").value;drawDonors()}});
+document.addEventListener("click",e=>{if(e.target.id==="searchBtn")drawDonors()});
+if(demo){user=store.get("session",null);load().then(render)}else initFB();
+</script>
+</body></html>
