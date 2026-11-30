@@ -173,6 +173,19 @@ tbody tr:hover td,table tr:hover td{background:#fcfaf8}
   .hero h1{font-size:30px}
   .welcome h1{font-size:24px}
 }
+
+/* ---------- AI assistant ---------- */
+.chat-launch{position:fixed;right:24px;bottom:24px;z-index:900;border-radius:999px;padding:13px 18px;background:var(--red2);color:#fff;font-weight:700;box-shadow:0 8px 28px #083f4640}
+.chat-panel{position:fixed;right:24px;bottom:84px;width:min(380px,calc(100vw - 28px));height:min(540px,calc(100vh - 120px));z-index:950;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 60px #102f3530;display:none;flex-direction:column;overflow:hidden}
+.chat-panel.open{display:flex}.chat-head{padding:15px 17px;background:var(--deep);color:#fff;display:flex;justify-content:space-between;align-items:center}
+.chat-head small{display:block;color:#c6e8df;font-size:11px;margin-top:3px}.chat-close{background:#ffffff22;color:#fff;border-radius:50%;width:30px;height:30px}
+.chat-messages{flex:1;overflow:auto;padding:14px;background:#f7faf9;display:flex;flex-direction:column;gap:10px}
+.chat-msg{max-width:88%;padding:10px 12px;border-radius:13px;font-size:12px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-top-left-radius:4px}.chat-msg.user{align-self:flex-end;background:var(--tint);color:var(--deep);border-top-right-radius:4px}
+.chat-compose{display:flex;gap:8px;padding:11px;border-top:1px solid var(--line)}.chat-compose input{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;padding:11px;outline:none}
+.chat-compose button{padding:0 15px;border-radius:10px;background:var(--red2);color:#fff;font-weight:700}.chat-note{padding:0 12px 10px;color:var(--muted);font-size:10px;background:#fff}
+@media(max-width:680px){.chat-launch{right:14px;bottom:14px}.chat-panel{right:14px;bottom:72px}}
+
 </style>
 </head>
 <body>
@@ -293,7 +306,7 @@ async function initFB(){
 }
 
 const eligible=d=>!d.lastDonation||(Date.now()-new Date(d.lastDonation))/864e5>=S.settings.minDays;
-const pos=o=>o.lat&&o.lng?[o.lat,o.lng]:(CITY[o.city]||CITY.Roorkee);
+const pos=o=>Number.isFinite(+o.lat)&&Number.isFinite(+o.lng)?[+o.lat,+o.lng]:(CITY[o.city]||CITY.Roorkee);
 const active=()=>S.requests.filter(r=>r.status==="Active");
 const matches=r=>S.donors.filter(d=>d.visible&&COMPAT[r.blood].includes(d.blood)&&eligible(d)).length;
 const donorTotalUnits=()=>S.donors.reduce((n,d)=>n+(+d.unitsDonated||0),0);
@@ -319,7 +332,14 @@ const NI={overview:"grid",donors:"heart",requests:"flag",map:"pin",admin:"shield
 const nav=(id)=>`<button data-page="${id}" class="${page===id?"active":""}"><span class="ico">${ic(NI[id])}</span>${PAGES[id]}</button>`;
 
 function shell(c){
-  return `<div class="shell"><aside class="side"><div class="brand"><div class="logo">${ic("drop",21)}</div><div><b>VitalSync</b><small>Community donor network</small></div></div><div class="navlabel">WORKSPACE</div><nav class="nav">${nav("overview")}${nav("donors")}${nav("requests")}${nav("map")}${isAdmin()?nav("admin"):""}</nav><div class="sidefoot">Community health platform<br>Demo environment · Not for real emergencies</div></aside><main class="main"><header class="top"><div class="crumb">Workspace / <b>${PAGES[page]}</b></div><div class="topright"><span class="pill">${demo?"Demo mode":"Connected"}</span><span class="pill" style="background:#edf1f4;color:#344656">${isAdmin()?"Admin":"Member"}</span><span style="font-weight:600;font-size:13px">${esc(user.name||user.email)}</span><div class="avatar">${esc((user.name||user.email||"G")[0].toUpperCase())}</div><button class="btn ghost" data-act="logout">Sign out</button></div></header><div class="content">${S.settings.banner?`<div class="notice" style="margin-top:0"><b>Notice:</b> ${esc(S.settings.banner)}</div>`:""}${c}</div></main></div>`;
+  return `<div class="shell"><aside class="side"><div class="brand"><div class="logo">${ic("drop",21)}</div><div><b>VitalSync</b><small>Community donor network</small></div></div><div class="navlabel">WORKSPACE</div><nav class="nav">${nav("overview")}${nav("donors")}${nav("requests")}${nav("map")}${isAdmin()?nav("admin"):""}</nav><div class="sidefoot">Community health platform<br>Demo environment · Not for real emergencies</div></aside><main class="main"><header class="top"><div class="crumb">Workspace / <b>${PAGES[page]}</b></div><div class="topright"><span class="pill">${demo?"Demo mode":"Connected"}</span><span class="pill" style="background:#edf1f4;color:#344656">${isAdmin()?"Admin":"Member"}</span><span style="font-weight:600;font-size:13px">${esc(user.name||user.email)}</span><div class="avatar">${esc((user.name||user.email||"G")[0].toUpperCase())}</div><button class="btn ghost" data-act="logout">Sign out</button></div></header><div class="content">${S.settings.banner?`<div class="notice" style="margin-top:0"><b>Notice:</b> ${esc(S.settings.banner)}</div>`:""}${c}</div></main>
+<button class="chat-launch" type="button" data-act="chat-toggle">✦ Ask VitalSync AI</button>
+<section class="chat-panel" id="chatPanel" aria-label="VitalSync AI assistant">
+<div class="chat-head"><div><b>VitalSync AI</b><small>Blood donation &amp; platform help</small></div><button class="chat-close" type="button" data-act="chat-close" aria-label="Close chat">×</button></div>
+<div class="chat-messages" id="chatMessages"><div class="chat-msg bot">Hi! I'm the VitalSync assistant. Ask me about donor registration, blood groups, or using this platform.</div></div>
+<form class="chat-compose" id="chatForm"><input id="chatInput" maxlength="1200" autocomplete="off" placeholder="Type your question…" aria-label="Message" required><button id="chatSend" type="submit">Send</button></form>
+<div class="chat-note">AI responses are informational, not medical advice. For emergencies, contact a hospital or emergency service.</div>
+</section></div>`;
 }
 
 const head=(k,t,d,a="")=>`<div class="welcome"><div><div class="eyebrow">${k}</div><h1>${t}</h1><p>${d}</p></div>${a}</div>`;
@@ -353,7 +373,7 @@ const requestsPage=()=>{
 };
 
 /* ---------- MAP (Leaflet + OpenStreetMap, no API key required) ---------- */
-const mapPage=()=>`${head("Geographic overview","Donor & request map","Approximate areas of donors and requests; optionally show your device location.")}<section class="panel"><div class="panelhead"><div><h2>Map overview</h2><div class="sub">Green = donors · Red = active requests (approximate city-level positions)</div></div><button class="btn" data-act="live">Use my current location</button></div><div id="locationStatus" class="sub" role="status" style="margin:0 0 12px">Your location is off. Press the button to show where you are.</div><div id="liveInfo"></div><div id="map" class="map" style="height:420px;background:#e8edf1"></div><div id="nearby"></div><div class="notice">Your location is used only in this browser session and is never saved or sent to donors. Map tiles are provided by OpenStreetMap via Leaflet. Address lookup uses BigDataCloud (fallback: OpenStreetMap Nominatim); approximate fallback tries ipwho.is, ipapi.co and GeoJS.</div></section>`;
+const mapPage=()=>`${head("Geographic overview","Donor & request map","Approximate areas of donors and requests; optionally show your device location.")}<section class="panel"><div class="panelhead"><div><h2>Map overview</h2><div class="sub">Green = donors · Red = active requests (approximate city-level positions)</div></div><button class="btn" data-act="live">Use my current location</button></div><div id="locationStatus" class="sub" role="status" style="margin:0 0 12px">Your location is off. Press the button to show where you are.</div><div id="liveInfo"></div><div id="map" class="map" style="height:420px;background:#e8edf1"></div><div id="nearby"></div><div class="notice">Your location is used only in this browser session and is never saved or sent to donors. Map tiles are provided by OpenStreetMap via Leaflet. Address lookup uses BigDataCloud (fallback: OpenStreetMap Nominatim). GPS requires HTTPS (or localhost) and browser permission. Manual map points are not GPS fixes.</div></section>`;
 
 function drawMap(){
   const el=$("map");if(!el)return;
@@ -361,6 +381,7 @@ function drawMap(){
     el.innerHTML='<div class="empty" style="margin:20px">Map library could not load. Check your internet connection and reload the page.</div>';
     return;
   }
+  if(watchId!==null)stopLive("Map refreshed; location tracking stopped.");
   if(map){map.remove();map=null}
   liveM=liveC=null;
   map=L.map(el,{center:[29.9,77.99],zoom:10});
@@ -390,8 +411,9 @@ function drawMap(){
     map.fitBounds(L.latLngBounds(pts),{padding:[35,35],maxZoom:13});
   }
 
+  setTimeout(()=>{if(map)map.invalidateSize()},150);
   map.on("click",e=>{
-    if(manual)setMe([e.latlng.lat,e.latlng.lng],40,"Location set manually on the map.",true,{src:"Manual"});
+    if(manual)setMe([e.latlng.lat,e.latlng.lng],40,"Manually selected map point (not GPS).",false,{src:"Manual"});
   });
   map.on("dragstart",()=>{
     if(follow&&watchId!==null){
@@ -447,8 +469,9 @@ function liveInfo(x){
 }
 
 function setMe(pt,ac,msg,geo=true,x={}){
-  if(!map)return;
+  if(!map||!Array.isArray(pt)||!pt.every(Number.isFinite))return;
   if(lastFix&&x.src==="GPS"&&ac>lastFix.ac*3&&ac>150&&Date.now()-lastFix.t<20000&&km(lastFix.pt,pt)*1000>ac*.5)return;
+  ac=Math.max(5,Number(ac)||50);
   me=pt;lastFix={pt,ac,t:Date.now()};
   if(!liveM){
     liveM=L.circleMarker(pt,{radius:9,fillColor:"#2e9b70",fillOpacity:.95,color:"#176b50",weight:2}).addTo(map).bindPopup("You are here");
@@ -468,7 +491,7 @@ function setMe(pt,ac,msg,geo=true,x={}){
 
 function stopLive(msg){
   if(watchId!==null&&navigator.geolocation){navigator.geolocation.clearWatch(watchId);watchId=null}
-  manual=false;firstFix=true;lastFix=null;
+  manual=false;follow=true;firstFix=true;lastFix=null;
   me=null;lastNear=null;
   if(liveM&&map)map.removeLayer(liveM);
   if(liveC&&map)map.removeLayer(liveC);
@@ -481,35 +504,37 @@ function stopLive(msg){
 }
 
 async function fallback(why){
-  stopLive();manual=true;
-  lm(why+" Trying an approximate location from your IP address…");
-  const r=await ipLocate();
-  if(r&&manual)setMe(r.pt,5000,`Approximate location${r.place?" ("+r.place+")":""} from IP address – city-level only. Click the map to set a precise spot.`,false,{src:"IP address"});
-  else if(manual)lm(why+" Click anywhere on the map to mark your position.");
+  if(watchId!==null&&navigator.geolocation){navigator.geolocation.clearWatch(watchId);watchId=null}
+  manual=true;
+  const b=document.querySelector('[data-act="live"]');if(b)b.textContent="Stop location mode";
+  lm(why+" No approximate IP position will be shown as live GPS. You can click the map to set a manual point, or update browser/device location permissions and retry.");
 }
 
 function startLive(){
   if(!map)return lm("Map is still loading. Try again in a moment.");
   if(watchId!==null||manual)return stopLive(true);
   if(!navigator.geolocation)return fallback("This browser does not support device location.");
-  if(!window.isSecureContext)return fallback("This page is not in a secure context. Open it on HTTPS or localhost to use device location.");
-  document.querySelector('[data-act="live"]').textContent="Stop live location";
-  lm("Waiting for location permission… allow it in the browser prompt.");
+  if(!window.isSecureContext)return fallback("Device GPS requires HTTPS or localhost.");
+  const b=document.querySelector('[data-act="live"]');if(b)b.textContent="Stop live location";
+  lm("Waiting for GPS permission… choose Allow in your browser prompt.");
   const ok=p=>{
     const c=p.coords;
-    setMe([c.latitude,c.longitude],Math.max(10,c.accuracy||50),`Live · accuracy ~${Math.round(c.accuracy||0)} m. Not saved or shared.`,true,{speed:c.speed,heading:c.heading,src:"GPS"});
+    if(!Number.isFinite(c.latitude)||!Number.isFinite(c.longitude)){lm("The device returned invalid coordinates. Try again.");return}
+    setMe([c.latitude,c.longitude],Math.max(5,c.accuracy||50),
+      `Live GPS · accuracy about ${Math.round(c.accuracy||0)} m. Your location is not shared or saved.`,
+      true,{speed:c.speed,heading:c.heading,src:"GPS"});
   };
   const fail=e=>{
-    if(e.code===1)return fallback("Location permission is blocked. Allow location for this page in your browser's site settings.");
-    if(e.code===2){lm("Your device could not determine a location. Check that Location Services are on, then try again.");return}
-    lm("Location is taking longer than expected. Keep this page open while the device looks for a signal.");
+    if(e.code===1){
+      if(watchId!==null&&navigator.geolocation){navigator.geolocation.clearWatch(watchId);watchId=null}
+      manual=false;const b=document.querySelector('[data-act="live"]');if(b)b.textContent="Use my current location";
+      lm("Location permission was denied. Allow location for this site in browser settings, then try again. No IP-based location was substituted.");
+    }else if(e.code===2)lm("GPS position unavailable. Check device Location Services, move near a window or outdoors, and retry.");
+    else if(e.code===3)lm("GPS is taking longer than expected. Keep this page open; the browser may still deliver a fix.");
+    else lm("Unable to read device location. Check browser permissions and try again.");
   };
-  try{
-    watchId=navigator.geolocation.watchPosition(ok,fail,{enableHighAccuracy:true,maximumAge:5000,timeout:30000});
-  }catch(e){
-    stopLive();
-    fallback("The browser could not start device location. Check this page's location permission and try again.");
-  }
+  try{watchId=navigator.geolocation.watchPosition(ok,fail,{enableHighAccuracy:true,maximumAge:3000,timeout:45000})}
+  catch(e){watchId=null;fallback("The browser could not start device location. Check this page's location permission and try again.")}
 }
 
 /* ---------- ADMIN ---------- */
@@ -585,6 +610,36 @@ function csv(name,rows){
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));
   a.download=name;a.click();
+}
+
+/* ---------- VITALSYNC AI CHAT ---------- */
+let chatBusy=false;
+function chatAppend(message,who){
+  const box=$("chatMessages");if(!box)return;
+  const item=document.createElement("div");item.className="chat-msg "+(who==="user"?"user":"bot");
+  item.textContent=message;box.appendChild(item);box.scrollTop=box.scrollHeight;
+}
+function chatToggle(open){
+  const panel=$("chatPanel");if(!panel)return;
+  panel.classList.toggle("open",open);if(open)setTimeout(()=>$("chatInput")?.focus(),50);
+}
+async function sendChat(message){
+  const q=String(message||"").trim();if(!q||chatBusy)return;
+  chatAppend(q,"user");const input=$("chatInput");if(input)input.value="";
+  chatBusy=true;const send=$("chatSend");if(send){send.disabled=true;send.textContent="…"}
+  try{
+    const token=auth?.currentUser?await auth.currentUser.getIdToken():null;
+    const response=await fetch("/api/chat",{method:"POST",
+      headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},
+      body:JSON.stringify({message:q,context:{app:"VitalSync community blood donor coordination demo",
+        activeRequests:active().length,listedDonors:S.donors.filter(d=>d.visible).length,supportedBloodGroups:BG}})});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||`Chat service returned ${response.status}.`);
+    chatAppend(data.reply||"I couldn't generate a response. Please try again.","bot");
+  }catch(e){
+    chatAppend(e.message.includes("Failed to fetch")
+      ?"The AI service is not connected yet. Configure and deploy the /api/chat backend, then try again.":e.message,"bot");
+  }finally{chatBusy=false;if(send){send.disabled=false;send.textContent="Send"}}
 }
 
 /* ---------- RENDER / EVENTS ---------- */
@@ -665,6 +720,8 @@ const A={
   pledge:id=>{const r=S.requests.find(x=>x.id===id);inquiryForm("Pledge",`${r.blood} @ ${r.hospital}`,"Pledge to help",{requestId:id})},
   find:id=>{pre.blood=S.requests.find(x=>x.id===id).blood;go("donors")},
   live:startLive,
+  "chat-toggle":()=>chatToggle(!$("chatPanel")?.classList.contains("open")),
+  "chat-close":()=>chatToggle(false),
   atab:id=>{atab=id;render()},
   guest:()=>{user={email:"guest",name:"Guest",role:"member"};store.set("session",user);render()},
   logout:async()=>{stopLive();if(demo)store.set("session",null);else await fb.signOut(auth);user=null;page="overview";render()},
@@ -693,7 +750,7 @@ async function setReq(id,st){
 A.follow=()=>{
   follow=!follow;
   if(follow&&me&&map)map.panTo(me);
-  if(lastFix)liveInfo({pt:lastFix.pt,ac:lastFix.ac,t:lastFix.t,src:manual?"IP address":"GPS"});
+  if(lastFix)liveInfo({pt:lastFix.pt,ac:lastFix.ac,t:lastFix.t,src:manual?"Manual":"GPS"});
   else liveInfo(null);
 };
 
@@ -712,10 +769,16 @@ document.addEventListener("click",async e=>{
   if(["new-request","register-donor","add-donor","edit-donor","edit-req","contact","pledge","exp-donors","exp-reqs","exp-users"].includes(t.dataset.act))return f(t.dataset.id);
   try{
     await f(t.dataset.id);
-    if(!["live","find","follow","copyloc"].includes(t.dataset.act))render();
+    if(!["live","find","follow","copyloc","chat-toggle","chat-close"].includes(t.dataset.act))render();
   }catch(er){toast(er.message)}
 });
 
+document.addEventListener("submit",e=>{
+  if(e.target.id==="chatForm"){e.preventDefault();sendChat($("chatInput")?.value||"")}
+});
+window.addEventListener("beforeunload",()=>{
+  if(watchId!==null&&navigator.geolocation)navigator.geolocation.clearWatch(watchId);
+});
 document.addEventListener("input",e=>{if(e.target.id==="cityFilter")drawDonors()});
 document.addEventListener("change",e=>{if(["bloodFilter","eligFilter"].includes(e.target.id)){pre.blood=$("bloodFilter").value;drawDonors()}});
 document.addEventListener("click",e=>{if(e.target.id==="searchBtn")drawDonors()});
